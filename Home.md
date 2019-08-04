@@ -11,4 +11,4 @@ If you find any bug, error, missing information, uncleanness please contact me a
 
 ## Content
 
-1. [Channels or Groups management](Channels.md)
+1. [Channels or Groups management](https://github.com/kewalsk/My-OpenPeriscope/wiki/Channels)
