@@ -34,31 +34,32 @@ The token expires after some time, so every call the results have to be checked 
 
 ## Getting authorization token for service
 
-`POST /api/v2/authorizeToken`
+`
+    POST /api/v2/authorizeToken
+`
 
 The getAuthorizationTokenForService is actually the json API. The parameters are sent in body:
 
 ### Request parameters
 
-`
-@Body
-AuthorizeTokenRequest 
-{
-    String cookie,
-    String service
-}` 
+
+    @Body
+    AuthorizeTokenRequest 
+    {
+        String cookie,
+        String service
+    }
+
 
 * cookie - the session id (SID)
 * service - the name of service to get the token, to get the token for channels API must be "channels"
 
 ### Request response
 
-`
-AuthorizeTokenResponse
-{
-    String authorization_token    
-}
-`
+    AuthorizeTokenResponse
+    {
+        String authorization_token    
+    }
 
 ### Error responses
 
@@ -75,14 +76,12 @@ The getChannels service respond with the list of all channels the authorized use
 
 ### Request parameters
 
-`@Header
-Authorization token
-`
+    @Header
+    Authorization token
 
-`@Query
-languages List<String>, 
-for_global boolean
-` 
+    @Query
+        languages List<String>, 
+        for_global boolean
 
 * token - the auhorization token from getAuthorizationTokenForService 
 * languages - the list of languages (not tested)
@@ -91,31 +90,30 @@ for_global boolean
 
 ### Request response
 
-`PsGetChannelsResponse
-{
-    List<PsChannel> Channels
-}
-`
+    PsGetChannelsResponse
+    {
+        List<PsChannel> Channels
+    }
 
-This is the response definition from app sources, but the server respond with additional list of membership information.
+This is the response definition from application sources, but the server respond with additional list of membership information (description to be done).
 
 The channel information is:
 
-`PsChannel
-{
-    String CID,
-    boolean RestrictMembersManagement,
-    String Description,
-    boolean Featured,
-    long NMember,
-    String Name,
-    long NLive,
-    String OwnerId,
-    String PublicTag,
-    String Slug,
-    List<PsChannelThumbnail> ThumbnailURLs,
-    int Type
-}`
+    PsChannel
+    {
+        String CID,
+        boolean RestrictMembersManagement,
+        String Description,
+        boolean Featured,
+        long NMember,
+        String Name,
+        long NLive,
+        String OwnerId,
+        String PublicTag,
+        String Slug,
+        List<PsChannelThumbnail> ThumbnailURLs,
+        int Type
+    }
 
 * CID - the channel id, the unique string identifying the channel
 * RestrictMembersManagement - true if the owner make channel restricted (closed group)
@@ -129,13 +127,13 @@ The channel information is:
 * Slug - ?
 * ThumbnailURLs - list of urls with thumbnail pictures
 
-`PsChannelThumbnail
-{
-    int height,
-    String ssl_url,
-    String url,
-    int width
-}`
+    PsChannelThumbnail
+    {
+        int height,
+        String ssl_url,
+        String url,
+        int width
+    }
 
 * Type - ? (to be checked)
 
