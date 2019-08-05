@@ -1,0 +1,27 @@
+= Creole test
+
+Table:
+
+|= Name  |= Type |= Description |= Optional |
+| cookie | String  | The session id (SID)  | No |
+| service | String  | the name of service to get the token, to get the token for channels API must be "channels" | No |
+
+
+Command:
+{{{
+curl -v https://api.periscope.tv/api/v2/channels
+}}}
+
+Results:
+{{{
+{
+  "Channels": 
+  [
+    {
+    },
+    {
+    }
+  ]
+}
+}}}
+
