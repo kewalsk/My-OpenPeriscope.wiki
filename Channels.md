@@ -126,6 +126,9 @@ The channel information is:
 * PublicTag - ?
 * Slug - ?
 * ThumbnailURLs - list of urls with thumbnail pictures
+* Type - ? (to be checked)
+
+The PsChannelThumbnail class is defined as:
 
     PsChannelThumbnail
     {
@@ -135,7 +138,10 @@ The channel information is:
         int width
     }
 
-* Type - ? (to be checked)
+* height - the height of the thumbnail in pixels
+* width - the width of the thumbnail in pixels
+* ssl_url - https url of the thumbnail
+* url - http url of the thumbnail (to be checked)
 
 
 ### Error responses
