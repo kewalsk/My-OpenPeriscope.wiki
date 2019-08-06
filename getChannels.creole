@@ -1,0 +1,79 @@
+= List of user channels
+
+{{{    GET /api/v2/channels}}}
+
+The getChannels service respond with the list of all channels the authorized user belongs to (based on the authorization token)
+
+== Request parameters
+
+|=Place |= Name  |= Type |= Description |= Optional |
+| @Header | Authorization | String  | The authorization token got from authorizeToken | No |
+| @Query | languages | List<String> | The list of languages (not tested) | Yes |
+| @Query | for_global | boolean | ? | Yes |
+
+
+== Request response
+
+|= Name  |= Type |= Description |= Optional |
+| Channels | List<PsChannel> | List of PsChannel objects as defined below | No (but the list can be empty: [] |
+| Memberships | List<PsMemberships> | List of membership information | No (but the list can be empty: [] |
+
+The response definition in application sources has only Channels, but the server respond with additional list of membership information.
+
+The PsChannel class definistion is:
+
+{{{
+    PsChannel
+    {
+        String CID,
+        boolean RestrictMembersManagement,
+        String Description,
+        boolean Featured,
+        long NMember,
+        String Name,
+        long NLive,
+        String OwnerId,
+        String PublicTag,
+        String Slug,
+        List<PsChannelThumbnail> ThumbnailURLs,
+        int Type
+    }
+}}}
+
+* CID - the channel id, the unique string identifying the channel
+* RestrictMembersManagement - true if the owner make channel restricted (closed group)
+* Description - should be description (to be checked - probably there is no value)
+* Featured - ?
+* NMember - number of members, but the counter is limited to 1000 even if the channel has more members
+* Name - name of the channel (don't have to be uniqe)
+* NLive - number of live streams (private broadcasts to the channel and shared public broadcasts)
+* OwnerId - user id of channel creator
+* PublicTag - ?
+* Slug - ?
+* ThumbnailURLs - list of urls with thumbnail pictures
+* Type - ? (to be checked)
+
+
+The PsChannelThumbnail class is defined as:
+
+{{{
+    PsChannelThumbnail
+    {
+        int height,
+        String ssl_url,
+        String url,
+        int width
+    }
+}}}
+
+* height - the height of the thumbnail in pixels
+* width - the width of the thumbnail in pixels
+* ssl_url - https url of the thumbnail
+* url - http url of the thumbnail (to be checked)
+
+
+=== Error responses
+
+|= HTTP Result|= HTTP Message |= Body message |= Description |
+| 400 | Bad Request | {"success":false,"msg":"Bad Request"} | The request has some improper arguments, for example token is wrong |
+| 405 | Method Not Allowed | | Means that HTTP POST method was not used
