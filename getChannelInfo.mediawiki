@@ -1,0 +1,25 @@
+= Get channel information =
+
+<code> GET /api/v2/channels/{cid} </code>
+
+The getChannelInfo give information about the channel of given {cid} if the channel is accessible to the user (user is one of members). CID is unique identification number of the channel. This identifier can be obtained from the [[getChannels|list of channels]].
+
+== Request parameters ==
+
+{| class="wikitable"
+! Place	!! Name	!! Type	!! Description	!! Optional
+|-
+|@Header || Authorization || String || The authorization token got from [[authorizeToken]] || No
+|-
+|@Path || CID || String || The unique identification number of the channel || No
+|-
+|}
+
+== Response ==
+
+{| class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| Channel || PsChannel || The channel class || No
+|-
+|}
