@@ -1,0 +1,33 @@
+= Getting authorization token for service
+
+{{{
+    POST /api/v2/authorizeToken
+}}}
+
+The getAuthorizationTokenForService is actually the json API. The parameters are sent in body:
+
+== Request parameters
+
+
+    @Body
+    AuthorizeTokenRequest 
+    {
+        String cookie,
+        String service
+    }
+
+
+* cookie - the session id (SID)
+* service - the name of service to get the token, to get the token for channels API must be "channels"
+
+== Request response
+
+    AuthorizeTokenResponse
+    {
+        String authorization_token    
+    }
+
+== Error responses
+
+* 400 Bad Request `{"success":false,"msg":"Bad Request"}`
+* 405 Method Not Allowed
