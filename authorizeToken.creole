@@ -8,26 +8,19 @@ The getAuthorizationTokenForService is actually the json API. The parameters are
 
 == Request parameters
 
+|= Name  |= Type |= Description |= Optional |
+| cookie | String  | The session id (SID)  | No |
+| service | String  | the name of service to get the token, to get the token for channels API must be "channels" | No |
 
-    @Body
-    AuthorizeTokenRequest 
-    {
-        String cookie,
-        String service
-    }
-
-
-* cookie - the session id (SID)
-* service - the name of service to get the token, to get the token for channels API must be "channels"
 
 == Request response
 
-    AuthorizeTokenResponse
-    {
-        String authorization_token    
-    }
+|= Name  |= Type |= Description |= Optional |
+| authorization_token | String  | The authorization token  | No |
 
 == Error responses
 
-* 400 Bad Request `{"success":false,"msg":"Bad Request"}`
-* 405 Method Not Allowed
+|= HTTP Result|= HTTP Message |= Body message |= Description |
+| 400 | Bad Request | {"success":false,"msg":"Bad Request"} | The request has some improper arguments, for example token is wrong |
+| 405 | Method Not Allowed | | Means that HTTP POST method was not used
+
