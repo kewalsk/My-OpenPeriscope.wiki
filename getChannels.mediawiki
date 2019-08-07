@@ -1,0 +1,42 @@
+= List of user channels =
+__NOTOC__
+
+<code>    GET /api/v2/channels</code>
+
+The getChannels service respond with the list of all channels the authorized user belongs to (based on the authorization token)
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place !! Name !! Type !! Description !! Optional
+|-
+| @Header || Authorization || String  || The authorization token got from authorizeToken || No 
+|-
+| @Query || languages || List<String> || The list of languages (not tested) || Yes
+|-
+| @Query || for_global || boolean || ? || Yes
+|}
+
+
+== Response ==
+
+{|class="wikitable"
+! Name  !! Type !! Description !! Optional
+|-
+| Channels || List<[[PsChannel]]> || List of channel information objects || No (but the list can be empty: []
+|-
+| Memberships || List<[[PsMembership]]> || List of membership information || No (but the list can be empty: []
+|}
+
+The response definition in application sources has only Channels, but the server respond with additional list of membership information.
+
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
+|}
