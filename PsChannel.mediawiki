@@ -1,0 +1,34 @@
+= PsChannel =
+
+The PsChannel class describes one channel
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| CID || String || The channel id, the unique string identifying the channel || No
+|-
+| RestrictMembersManagement || boolean || True if the owner make channel restricted (closed group) || No
+|-
+| Description || String || Should be description (to be checked - probably there is no value) || Yes
+|-
+| Featured || boolean || Featured channel (?) || No
+|-
+| NMember || long || The number of members, but the counter is limited to 1000 even if the channel has more members || No
+|-
+| Name || String || The name of the channel (don't have to be uniqe) || No
+|-
+| NLive || long || The number of live streams (private broadcasts to the channel and shared public broadcasts) || No
+|-
+| OwnerId || String || The user id of channel creator || No
+|-
+| PublicTag || String || ? || Yes
+|-
+| Slug || String || ? || Yes
+|-
+| ThumbnailURLs || List<[[PsChannelThumbnail]]> || The list of urls with thumbnail pictures || Yes
+|-
+| Type || int || ? (to be checked) || Yes
+|}
+
+This definition is not complete. The missing information is channel creation date and the last activity date. 
+
