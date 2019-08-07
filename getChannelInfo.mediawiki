@@ -1,4 +1,5 @@
 = Get channel information =
+__NOTOC__
 
 <code> GET /api/v2/channels/{cid} </code>
 
@@ -34,4 +35,4 @@ This identifier can be obtained from the [[getChannels|list of channels]].
 | 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example the token is wrong
 |-
 | 405 || Method Not Allowed || || Means that HTTP POST method was not used
-
+|}
