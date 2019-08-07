@@ -1,0 +1,17 @@
+= PsChannelThumbnail =
+
+The PsChannelThumbnail class define a thumbnail information for channel.
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| height || int || The height of the thumbnail in pixels || No
+|-
+| width || int || The width of the thumbnail in pixels || No
+|-
+| ssl_url || String || The https url of the thumbnail || No
+|-
+| url || String || The http url of the thumbnail (to be checked) || No
+|}
+
+
