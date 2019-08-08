@@ -29,7 +29,7 @@ However the api server for channels REST calls is different. The channels servic
 
 <code>https://channels.pscp.tv</code>
 
-and the api has v1 (without the api in path). For comparison the following table shows the difference for few examples.
+and the api has v1 (without the api in path). For comparison the following table shows the difference in few examples.
 
 {|
 ! HTTP method !! Endpoint !! Description
@@ -42,32 +42,67 @@ and the api has v1 (without the api in path). For comparison the following table
 |-
 | DELETE || <code>https://channels.pscp.tv/v1/channels/{cid}</code> || The REST api v1 to delete data
 |-
-| PATH || <code>https://channels.pscp.tv/v1/channels/{cid}</code> || The REST api v1 to change data
+| PATCH || <code>https://channels.pscp.tv/v1/channels/{cid}</code> || The REST api v1 to change data
 |}
 
 
 == The process ==
 
-The first thing to do is to get authorization token. All subsquent channel api calls require this token instead of the SID used in json API.
+The first thing to do is getting the authorization token. All subsequent channel api calls require this token instead of the SID used in json API.
 The token expires after some time, so every call the results have to be checked and in case of getting token expired error the api call to get new token must be done.
 
 == List of API functions ==
 
-# [[authorizeToken | Getting authorization token for service]]
-# [[getChannels | List of channels]]
-# [[getChannelsForMember | List of user channels]]
-# [[getChannelInfo | Channel information]]
-# [[addMembersToChannel | Add members to channel]]
-# [[createChannel | Create channel]]
-# [[deleteChannel | Delete channel]]
-# [[deleteChannelMember | Remove member from channel]]
-# [[getBroadcastsForChannel | List of broadcasts to channel]]
-# [[getChannelActions || List of channel history]]
-# [[getChannelCountForMember || Get number of channels for user]]
-# [[getChannelMembers || List of channel members]]
-# [[getModerationChannels || List of moderation channels]]
-# [[getOrCreateModerationChannel || Get or create moderation channel]]
-# [[getPendingInvitesForMember || List of pending invites for user]]
-# [[patchChannel || Update channel]]
-# [[patchChannelMember || Update member of channel]]
-# [[searchChannels || Search channels]]
+=== [[authorizeToken | Getting authorization token for service]] ===
+<code>POST https://proxsee.pscp.tv/api/v2/authorizeToken</code>
+
+=== [[getChannels | List of channels]] ===
+<code>GET https://channels.pscp.tv/v1/channels</code>
+
+=== [[getChannelsForMember | List of user channels]] ===
+<code>GET https://channels.pscp.tv/v1/sers/{uid}/channels</code>
+
+=== [[getChannelInfo | Channel information]] ===
+<code>GET https://channels.pscp.tv/v1/channels/{cid}</code>
+
+=== [[addMembersToChannel | Add members to channel]] ===
+<code>POST https://channels.pscp.tv/v1/channels/{cid}/members</code>
+
+=== [[createChannel | Create channel]] ===
+<code>POST https://channels.pscp.tv/v1/channels/</code>
+
+=== [[deleteChannel | Delete channel]] ===
+<code>DELETE https://channels.pscp.tv/v1/channels/{cid}</code>
+
+=== [[deleteChannelMember | Remove member from channel]] ===
+<code>DELETE https://channels.pscp.tv/v1/channels/{cid}/members/{uid}</code>
+
+=== [[getBroadcastsForChannel | List of broadcasts to channel]] ===
+<code>GET https://channels.pscp.tv/v1/channels/{id}/broadcasts</code>
+
+=== [[getChannelActions || List of channel history]] ===
+<code>GET https://channels.pscp.tv/v1/channels/{cid}/actions</code>
+
+=== [[getChannelCountForMember || Get number of channels for user]] ===
+<code>GET https://channels.pscp.tv/v1/users/{uid}/channels/count</code>
+
+=== [[getChannelMembers || List of channel members]] ===
+<code>GET https://channels.pscp.tv/v1/channels/{cid}/members</code>
+
+=== [[getModerationChannels || List of moderation channels]] ===
+<code>GET https://channels.pscp.tv/v1/users/{uid}/moderation-channels</code>
+
+=== [[getOrCreateModerationChannel || Get or create moderation channel]] ===
+<code>GET https://channels.pscp.tv/v1/get-or-create-moderation-channel/{id}</code>
+
+=== [[getPendingInvitesForMember || List of pending invites for user]] ===
+<code>GET https://channels.pscp.tv/v1/users/{uid}/pending-invites</code>
+
+=== [[patchChannel || Update channel]] ===
+<code>PATCH https://channels.pscp.tv/v1/channels/{cid}</code>
+
+=== [[patchChannelMember || Update member of channel]] ===
+<code>PATCH https://channels.pscp.tv/v1/channels/{cid}/members/{uid}</code>
+
+=== [[searchChannels || Search channels]] ===
+<code>GET https://channels.pscp.tv/v1/channels?name=name_query&languages=lang_list_query</code>
