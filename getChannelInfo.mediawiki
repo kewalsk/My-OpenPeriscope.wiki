@@ -32,8 +32,44 @@ This identifier can be obtained from the [[getChannels|list of channels]].
 {|class="wikitable"
 ! HTTP Result !! HTTP Message !! Body message !! Description
 |-
-| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example the token is wrong
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
 |-
 | 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
 |}
+
+
+== Example ==
+
+Sending request:
+
+<code>
+curl -H "Authorization: ***" https://channels.pscp.tv/v1/channels/5584785743201822763
+</code>
+
+Result:
+
+ <nowiki>{
+    "Channel": {
+        "CID": "5584785743201822763",
+        "Name": "Travel the World",
+        "Description": "Navigate the globe and teleport yourself to interesting broadcasts anywhere on the planet.",
+        "UniversalLocales": null,
+        "NLive": 3,
+        "Featured": false,
+        "PublicTag": "",
+        "Slug": "travel-world-new",
+        "ThumbnailURLs": null,
+        "CreatedAt": "2018-07-18T00:56:12.494869712Z",
+        "LastActivity": "2019-08-08T18:08:54.605162446Z",
+        "Type": 2,
+        "OwnerId": "1xeEWxrqzBzQP",
+        "NMember": 6
+    }
+ }</nowiki>
 
