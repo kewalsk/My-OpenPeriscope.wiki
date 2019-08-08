@@ -1,9 +1,9 @@
 = List of user channels =
 __NOTOC__
 
-<code>    GET /api/v2/channels</code>
+<code>    GET https://channels.pscp.tv/v1/channels</code>
 
-The getChannels service respond with the list of all channels the authorized user belongs to (based on the authorization token)
+The getChannels service respond with the list of all public channels.
 
 == Request parameters ==
 
@@ -24,12 +24,7 @@ The getChannels service respond with the list of all channels the authorized use
 ! Name  !! Type !! Description !! Optional
 |-
 | Channels || List<[[PsChannel]]> || List of channel information objects || No (but the list can be empty: []
-|-
-| Memberships || List<[[PsMembership]]> || List of membership information || No (but the list can be empty: []
 |}
-
-The response definition in application sources has only Channels, but the server respond with additional list of membership information.
-
 
 == Error responses ==
 
@@ -38,5 +33,172 @@ The response definition in application sources has only Channels, but the server
 |-
 | 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
 |-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
 | 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
 |}
+
+== Example ==
+
+Sending request:
+
+<code>
+curl -H "Authorization: ***********"  https://channels.pscp.tv/v1/channels
+</code>
+
+Result:
+
+ <nowiki>{
+    "Channels": [
+        {
+            "CID": "5584785743201822763",
+            "Name": "Travel the World",
+            "Description": "Navigate the globe and teleport yourself to interesting broadcasts anywhere on the planet.",
+            "UniversalLocales": null,
+            "NLive": 2,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "travel-world-new",
+            "ThumbnailURLs": null,
+            "CreatedAt": "2018-07-18T00:56:12.494869712Z",
+            "LastActivity": "2019-08-08T12:54:06.613463837Z",
+            "Type": 2,
+            "OwnerId": "1xeEWxrqzBzQP",
+            "NMember": 6
+        },
+        {
+            "CID": "2303486824571359275",
+            "Name": "Japan Scopes",
+            "Description": "Scopes from the Land of the Rising Sun.",
+            "UniversalLocales": null,
+            "NLive": 1,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "japan-scope",
+            "ThumbnailURLs": null,
+            "CreatedAt": "2018-02-19T04:15:56.416997678Z",
+            "LastActivity": "2019-08-08T12:12:28.61788408Z",
+            "Type": 2,
+            "OwnerId": "1xeEWxrqzBzQP",
+            "NMember": 5
+        },
+        {
+            "CID": "13918692150681389099",
+            "Name": "Japan News",
+            "Description": "Broadcasts from News organizations, Journalists and DJs in Japan.",
+            "UniversalLocales": null,
+            "NLive": 1,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "",
+            "ThumbnailURLs": null,
+            "CreatedAt": "2019-05-02T05:28:34.070349451Z",
+            "LastActivity": "2019-08-08T10:11:23.538117939Z",
+            "Type": 2,
+            "OwnerId": "1eRKxAvkDgqjw",
+            "NMember": 8
+        },
+        {
+            "CID": "9506709037814118443",
+            "Name": "Discover Your Next Favorite Musician",
+            "Description": "Periscope editors each week highlight artists you might enjoy.",
+            "UniversalLocales": [
+                "-en"
+            ],
+            "NLive": 2,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "fave-musician",
+            "ThumbnailURLs": null,
+            "CreatedAt": "0001-01-01T00:00:00Z",
+            "LastActivity": "2019-08-08T10:33:12.612653929Z",
+            "Type": 2,
+            "OwnerId": "1xeEWxrqzBzQP",
+            "NMember": 4
+        },
+        {
+            "CID": "15202998582634793003",
+            "Name": "Hoop Streams",
+            "Description": "Live broadcasts from NBA teams, players and commentators, and basketball teams from around the world.",
+            "UniversalLocales": [
+                "en"
+            ],
+            "NLive": 3,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "hoop-streams",
+            "ThumbnailURLs": null,
+            "CreatedAt": "2016-10-25T22:12:03.833797358Z",
+            "LastActivity": "2019-08-03T14:38:05.820562206Z",
+            "Type": 2,
+            "OwnerId": "1xeEWxrqzBzQP",
+            "NMember": 6
+        },
+        {
+            "CID": "10624485880960644139",
+            "Name": "Sports Talk",
+            "Description": "Reviews, reactions, discussions and debates from experts and fans alike.",
+            "UniversalLocales": null,
+            "NLive": 3,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "sports-talk",
+            "ThumbnailURLs": null,
+            "CreatedAt": "2017-06-22T22:22:33.59652393Z",
+            "LastActivity": "2019-08-08T13:11:21.132368314Z",
+            "Type": 2,
+            "OwnerId": "1xeEWxrqzBzQP",
+            "NMember": 4
+        },
+        {
+            "CID": "3051586650099298347",
+            "Name": "Advice and Inspiration",
+            "Description": "Words of advice and inspiration from some popular community broadcasters. ",
+            "UniversalLocales": null,
+            "NLive": 1,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "advice-and-inspiration",
+            "ThumbnailURLs": null,
+            "CreatedAt": "2017-10-19T16:33:20.700132665Z",
+            "LastActivity": "2019-08-08T13:02:22.38307476Z",
+            "Type": 2,
+            "OwnerId": "1xeEWxrqzBzQP",
+            "NMember": 5
+        },
+        {
+            "CID": "2032086606027828235",
+            "Name": "May We Suggest...",
+            "Description": "Interesting live streams from a variety of recommended broadcasters.",
+            "UniversalLocales": null,
+            "NLive": 30,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "all-vits",
+            "ThumbnailURLs": null,
+            "CreatedAt": "0001-01-01T00:00:00Z",
+            "LastActivity": "2019-08-08T12:59:31.739131805Z",
+            "Type": 0,
+            "OwnerId": "1xnjrzoXMyjYD",
+            "NMember": 5
+        },
+        {
+            "CID": "7757746954667212843",
+            "Name": "Fist of Fury",
+            "Description": "All about mixed martial arts and boxing.",
+            "UniversalLocales": null,
+            "NLive": 2,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "celebs-stars",
+            "ThumbnailURLs": null,
+            "CreatedAt": "2018-01-04T22:52:04.526093377Z",
+            "LastActivity": "2019-08-08T03:58:56.150845732Z",
+            "Type": 2,
+            "OwnerId": "1xeEWxrqzBzQP",
+            "NMember": 4
+        }
+    ]
+}</nowiki>
