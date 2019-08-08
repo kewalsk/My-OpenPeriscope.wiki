@@ -1,2 +1,195 @@
 = List of user channels =
+__NOTOC__
 
+<code>    GET https://channels.pscp.tv/v1/sers/{uid}/channels</code>
+
+The getChannelsForMember service respond with the list of all channels the authorized user belongs to (based on the authorization token). For users with very long list of channels the results are given in batches. The first call returns no more than batchSize channels, the tags HasMore set to true and the Cursor value. To get the next batch simply supply the value of Cursor in next call as the query. The batch size is optional but usually cannot be bigger than default value - you can only create smaller batches than default.
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place !! Name !! Type !! Description !! Optional
+|-
+| @Header || Authorization || String  || The authorization token got from authorizeToken || No 
+|-
+| @Path || uid || String || The user id || No
+|-
+| @Query || batchSize || int || The size of one response, default is ~4000 || Yes
+|-
+| @Query || cursor || String || The cursor id from previous batch  || Yes
+|-
+| @Query || restrict || String || ? || Yes
+|}
+
+
+== Response ==
+
+{|class="wikitable"
+! Name  !! Type !! Description !! Optional
+|-
+| Channels || List<[[PsChannel]]> || List of channel information objects || No (but the list can be empty: []
+|-
+| Cursor || String || The cursor value if next batch is available || Yes
+|-
+| HasMore || boolean || Indicate if next batch is available || Yes
+|-
+| Memberships || List<[[PsChannelMember]]> || List of membership information || No (but the list can be empty: []
+|}
+
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
+|}
+
+== Example ==
+
+Sending request:
+
+<code>
+curl -H "Authorization: ***********" https://channels.pscp.tv/v1/users/1e***********/channels
+</code>
+
+Result (shortened):
+
+ <nowiki>{
+    "Channels": [
+        {
+            "CID": "***",
+            "Name": "***",
+            "Description": "",
+            "UniversalLocales": null,
+            "NLive": 17,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "",
+            "ThumbnailURLs": [
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-128x128.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-128x128.png",
+                    "width": 128,
+                    "height": 128
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-200x200.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-200x200.png",
+                    "width": 200,
+                    "height": 200
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-400x400.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-400x400.png",
+                    "width": 400,
+                    "height": 400
+                }
+            ],
+            "CreatedAt": "2018-07-28T19:51:01.958054945Z",
+            "LastActivity": "2019-08-08T13:26:59.439583874Z",
+            "Type": 1,
+            "OwnerId": "1wBKAkaaRLWEP",
+            "NMember": 1000
+        },
+        {
+            "CID": "***",
+            "Name": "***",
+            "Description": "",
+            "UniversalLocales": null,
+            "NLive": 77,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "",
+            "ThumbnailURLs": [
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-128x128.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-128x128.png",
+                    "width": 128,
+                    "height": 128
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-200x200.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-200x200.png",
+                    "width": 200,
+                    "height": 200
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-400x400.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-400x400.png",
+                    "width": 400,
+                    "height": 400
+                }
+            ],
+            "CreatedAt": "2018-06-21T05:19:35.387522424Z",
+            "LastActivity": "2019-08-08T13:26:59.413920786Z",
+            "Type": 1,
+            "OwnerId": "1WLERAGekzMjb",
+            "NMember": 1000
+        },
+ ...
+        {
+            "CID": "***",
+            "Name": "🐷",
+            "Description": "",
+            "UniversalLocales": null,
+            "NLive": 0,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "",
+            "ThumbnailURLs": [
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-128x128.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-128x128.png",
+                    "width": 128,
+                    "height": 128
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-200x200.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-200x200.png",
+                    "width": 200,
+                    "height": 200
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-400x400.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-400x400.png",
+                    "width": 400,
+                    "height": 400
+                }
+            ],
+            "CreatedAt": "2018-08-24T19:55:31.869151523Z",
+            "LastActivity": "2018-12-11T13:53:49.842377941Z",
+            "Type": 1,
+            "OwnerId": "1mMEPOozPoqjG",
+            "NMember": 241
+        }
+    ],
+    "Memberships": [
+        {
+            "CID": "***",
+            "UserId": "1e***",
+            "JoinedAt": "2018-08-31T10:17:41.141242866Z"
+        },
+        {
+            "CID": "***",
+            "UserId": "1e***",
+            "JoinedAt": "2018-09-18T09:11:43.990239285Z"
+        },
+ ...
+        {
+            "CID": "***",
+            "UserId": "1e***",
+            "JoinedAt": "2018-08-31T10:18:07.949265406Z"
+        }
+    ],
+    "Cursor": "bnVsbA==",
+    "HasMore": false
+ }</nowiki>
