@@ -33,6 +33,8 @@ The getChannels service respond with the list of all public channels. For the li
 |-
 | 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
 |-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
 | 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
 |-
 | 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
