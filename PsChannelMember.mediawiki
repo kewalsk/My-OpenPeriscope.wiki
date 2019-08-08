@@ -1,0 +1,42 @@
+= PsChannelMember =
+
+The PsChannelMember class describe basically when the user was added to the channel or if the invitation is pending (user has disabled automatic join to the groups in settings) the information about the inviter and when the invitation was done.
+
+== Fields ==
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| CID || String || The channel id, the unique string identifying the channel || No
+|-
+| Muted || boolean || The channel is muted || Yes
+|-
+| Inviter || String || The user id of the person who invited to the channel || Yes
+|-
+| PendingInviteAt || datetime || The date and time when the invitation was done || Yes
+|-
+| UserId || String || The user id of the member (actually your user id) || No
+|-
+| JoinedAt || datetime || The date and time when joined channel  || Yes
+|}
+
+The optional fields PendingInviteAt and Inviter are returned only when the user didn't yet joined to the channel but has active invitation. When the join is accepted then field JoinedAt is returned instead.
+
+== Examples ==
+
+Membership information of joined channel:
+
+ <nowiki>{
+            "CID": "***",
+            "UserId": "***",
+            "JoinedAt": "2018-10-03T23:11:41.360828394Z"
+ }</nowiki>
+
+Membership information of invitation to the channel:
+
+ <nowiki>{
+            "CID": "***",
+            "UserId": "***",
+            "PendingInviteAt": "2018-10-03T23:11:41.360828394Z",
+            "Inviter": "***"
+ }</nowiki>
