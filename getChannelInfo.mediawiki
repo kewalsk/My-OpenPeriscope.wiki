@@ -1,7 +1,7 @@
 = Get channel information =
 __NOTOC__
 
-<code> GET /api/v2/channels/{cid} </code>
+<code>    GET https://channels.pscp.tv/v1/channels/{cid}</code>
 
 The getChannelInfo give information about the channel of given {cid} if the channel is accessible to the user (user is one of members). CID is unique identification number of the channel. 
 This identifier can be obtained from the [[getChannels|list of channels]].
@@ -36,3 +36,4 @@ This identifier can be obtained from the [[getChannels|list of channels]].
 |-
 | 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
 |}
+
