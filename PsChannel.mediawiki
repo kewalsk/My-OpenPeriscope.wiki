@@ -2,6 +2,8 @@
 
 The PsChannel class describes one channel
 
+== Fields ==
+
 {|class="wikitable"
 ! Name	!! Type	!! Description	!! Optional
 |-
@@ -28,7 +30,69 @@ The PsChannel class describes one channel
 | ThumbnailURLs || List<[[PsChannelThumbnail]]> || The list of urls with thumbnail pictures || Yes
 |-
 | Type || int || ? (to be checked) || Yes
+|-
+| CreatedAt || datetime || Date and time when the channel was created || No
+|-
+| LastActivity || datetime || Date and time of last activity in channel || No
 |}
 
-This definition is not complete. The missing information is channel creation date and the last activity date. 
 
+== Examples ==
+
+Public channel:
+
+ <nowiki>{
+            "CID": "2032086606027828235",
+            "Name": "May We Suggest...",
+            "Description": "Interesting live streams from a variety of recommended broadcasters.",
+            "UniversalLocales": null,
+            "NLive": 30,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "all-vits",
+            "ThumbnailURLs": null,
+            "CreatedAt": "0001-01-01T00:00:00Z",
+            "LastActivity": "2019-08-08T12:59:31.739131805Z",
+            "Type": 0,
+            "OwnerId": "1xnjrzoXMyjYD",
+            "NMember": 5
+ }</nowiki>
+
+Private channel:
+
+ <nowiki>{
+            "CID": "2396231495342358555",
+            "Name": "V",
+            "Description": "",
+            "UniversalLocales": null,
+            "NLive": 152,
+            "Featured": false,
+            "PublicTag": "",
+            "Slug": "",
+            "ThumbnailURLs": [
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/2396231495342358555/1565241734-OtJGsXmip0gvmGfboUeYDYhGz6c%3D-128x128.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/2396231495342358555/1565241734-OtJGsXmip0gvmGfboUeYDYhGz6c%3D-128x128.png",
+                    "width": 128,
+                    "height": 128
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/2396231495342358555/1565241734-OtJGsXmip0gvmGfboUeYDYhGz6c%3D-200x200.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/2396231495342358555/1565241734-OtJGsXmip0gvmGfboUeYDYhGz6c%3D-200x200.png",
+                    "width": 200,
+                    "height": 200
+                },
+                {
+                    "url": "https://channel-thumbnails-live.pscp.tv/2396231495342358555/1565241734-OtJGsXmip0gvmGfboUeYDYhGz6c%3D-400x400.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/2396231495342358555/1565241734-OtJGsXmip0gvmGfboUeYDYhGz6c%3D-400x400.png",
+                    "width": 400,
+                    "height": 400
+                }
+            ],
+            "CreatedAt": "2018-02-23T09:56:30.088412086Z",
+            "LastActivity": "2019-08-08T12:53:03.357789693Z",
+            "Type": 1,
+            "OwnerId": "1XJQkVdnqDeEL",
+            "NMember": 1000
+
+ }</nowiki>
