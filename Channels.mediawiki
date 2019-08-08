@@ -1,0 +1,73 @@
+= Channels or Groups =
+__NOTOC__
+
+== Introduction ==
+
+Some limited channels functionality exists in Periscope since beginning but they started to play important role after implementation of private transmissions. They are called "Groups" in application, probably to distinguish them from the original channels but internally in API the name "channels" is still used in enpoint names and json results.
+
+To access channels functionality REST API is used - different from the original API which is mostly json based. The results from calls are still in json but the arguments are sent in url and the authentication information is in request headers.
+
+The REST API can be also used in "standard" calls, some of them, mainly public api, which doesn't need any authentication has only REST form. The example is:
+
+<code>https://api.periscope.tv/api/v2/getUserPublic?user_id=[user_id]</code>
+
+It is important to use proper method: GET, PUT, PATCH, DELETE with REST otherwise it will not work. On the other hand the "standard" API calls are using PUT method always because they send json arguments.
+
+== The api servers ==
+
+It is not clear which api server url for json calls is the right one. Now the api v2 responds on the:
+
+<code>https://api.periscope.tv</code>
+
+and 
+
+<code>https://proxsee.pscp.tv</code>
+
+because the second one is currently defined and the API_HOST in sources the I'd recommend to use this one. 
+
+However the api server for channels REST calls is different. The channels service host is:
+
+<code>https://channels.pscp.tv</code>
+
+and the api has v1 (without the api in path). For comparison the following table shows the difference for few examples.
+
+{|
+! HTTP method !! Endpoint !! Description
+|-
+| POST || <code>https://api.periscope.tv/api/v2/authorizeToken</code> || The json api v2 
+|-
+| GET || <code>https://channels.pscp.tv/v1/channels</code> || The REST api v1 to read data
+|-
+| POST || <code>https://channels.pscp.tv/v1/channels/</code> || The REST api v1 to create data
+|-
+| DELETE || <code>https://channels.pscp.tv/v1/channels/{cid}</code> || The REST api v1 to delete data
+|-
+| PATH || <code>https://channels.pscp.tv/v1/channels/{cid}</code> || The REST api v1 to change data
+|}
+
+
+== The process ==
+
+The first thing to do is to get authorization token. All subsquent channel api calls require this token instead of the SID used in json API.
+The token expires after some time, so every call the results have to be checked and in case of getting token expired error the api call to get new token must be done.
+
+== List of API functions ==
+
+# [[authorizeToken | Getting authorization token for service]]
+# [[getChannels | List of channels]]
+# [[getChannelsForMember | List of user channels]]
+# [[getChannelInfo | Channel information]]
+# [[addMembersToChannel | Add members to channel]]
+# [[createChannel | Create channel]]
+# [[deleteChannel | Delete channel]]
+# [[deleteChannelMember | Remove member from channel]]
+# [[getBroadcastsForChannel | List of broadcasts to channel]]
+# [[getChannelActions || List of channel history]]
+# [[getChannelCountForMember || Get number of channels for user]]
+# [[getChannelMembers || List of channel members]]
+# [[getModerationChannels || List of moderation channels]]
+# [[getOrCreateModerationChannel || Get or create moderation channel]]
+# [[getPendingInvitesForMember || List of pending invites for user]]
+# [[patchChannel || Update channel]]
+# [[patchChannelMember || Update member of channel]]
+# [[searchChannels || Search channels]]
