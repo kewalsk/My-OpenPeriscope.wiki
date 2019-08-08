@@ -1,9 +1,9 @@
-= List of user channels =
+= List of channels =
 __NOTOC__
 
 <code>    GET https://channels.pscp.tv/v1/channels</code>
 
-The getChannels service respond with the list of all public channels.
+The getChannels service respond with the list of all public channels. For the list of private channels the user belongs to, try the [[getChannelsForMember | List of user channels]] service.
 
 == Request parameters ==
 
