@@ -67,5 +67,5 @@ Result:
 
 If the added user is not present in the result it means he is already the member. Sending the above request second time gives result:
 
- <nowiki>{"AddedMembers":[]}</nowiki
+ <nowiki>{"AddedMembers":[]}</nowiki>
 
