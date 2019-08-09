@@ -41,7 +41,7 @@ The response body gives back the information if the user(s) were added or invite
 |-
 | 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
 |-
-| 400 || Bad Request || <code></code> || The response without body only http error 400 is usually access problem, i.e the channel is restricted or user id is wrong
+| 400 || Bad Request || <code></code> || The response without body only http error 400 is usually access problem, i.e the channel is restricted or user id is wrong (because users don't follow each other)
 |-
 | 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
 |-
