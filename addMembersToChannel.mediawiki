@@ -49,7 +49,7 @@ The response body gives back the information if the user(s) were added or invite
 |-
 | 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
 |-
-| 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, different than POST 
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, different than POST 
 |}
 
 
