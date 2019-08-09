@@ -3,8 +3,7 @@ __NOTOC__
 
 <code>    POST https://channels.pscp.tv/v1/channels/{cid}/members</code>
 
-The addMembersToChannel service adds one or member members to the channel of given {cid} if the channel is accessible to the authorized user (user is one of members) and the new members must be following and followed by the authorized user. CID is unique identification number of the channel. 
-CID identifier can be obtained from the [[getChannels|list of channels]].
+The addMembersToChannel service adds one or member members to the channel of given {cid}. The channel must be accessible to the authorized user (user is one of members) and the new members must be following and be followed by the authorized user. CID is unique identification number of the channel and can be obtained from the [[getChannels|list of channels]].
 
 == Request parameters ==
 
@@ -41,7 +40,7 @@ The response body gives back the information if the user(s) were added or invite
 |-
 | 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
 |-
-| 400 || Bad Request || <code></code> || The response without body only http error 400 is usually access problem, i.e the channel is restricted or user id is wrong (because users don't follow each other)
+| 400 || Bad Request || <code></code> || The response http error 400 without body means usually access problem, i.e the channel is restricted or user id is wrong (because users don't follow each other)
 |-
 | 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
 |-
