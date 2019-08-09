@@ -1,0 +1,68 @@
+= Add members to channel =
+__NOTOC__
+
+<code>    POST https://channels.pscp.tv/v1/channels/{cid}/members</code>
+
+The addMembersToChannel service adds one or member members to the channel of given {cid} if the channel is accessible to the authorized user (user is one of members). CID is unique identification number of the channel. 
+CID identifier can be obtained from the [[getChannels|list of channels]].
+
+== Request parameters ==
+
+{| class="wikitable"
+! Place	!! Name	!! Type	!! Description	!! Optional
+|-
+|@Header || Authorization || String || The authorization token got from [[authorizeToken]] || No
+|-
+|@Path || CID || String || The unique identification number of the channel || No
+|-
+|@Body || AddedMember || String || The user id to be added || Yes
+|-
+|@Body || AddedMembers || List<Strings> || The list of user ids to be added || Yes
+|}
+
+The body parameters are optional but one of them must be present, AddedMember if you want to add one member or AddedMembers if you want to add more.
+
+== Response ==
+
+{| class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| AddedMembers || List<[[PsChannelMember]]> || The list of added or invited users || No
+|-
+|}
+
+The response gives back the information if the user(s) were added or invited successfully.
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 400 || Bad Request || <code></code> || The response without body only http error means usually access problem, i.e the channel is restricted
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, different than POST 
+|}
+
+
+== Example ==
+
+Sending request:
+
+<code>
+curl -v -H "Authorization: ***" -H "Content-Type: application/json" -d '{"AddedMember":"***"}' https://channels.pscp.tv/v1/channels/10909191680123292699/members
+</code>
+
+Result:
+
+ <nowiki>{
+ []
+ }</nowiki>
+
