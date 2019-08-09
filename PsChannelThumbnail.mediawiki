@@ -11,7 +11,7 @@ The PsChannelThumbnail class define a thumbnail information for channel.
 |-
 | ssl_url || String || The https url of the thumbnail || No
 |-
-| url || String || The http url of the thumbnail (to be checked) || No
+| url || String || The http url of the thumbnail (actually the same url as in ssl_url) || No
 |}
 
 
