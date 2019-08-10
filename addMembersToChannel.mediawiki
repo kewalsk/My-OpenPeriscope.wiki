@@ -16,7 +16,7 @@ The addMembersToChannel service adds one or member members to the channel of giv
 |-
 | @Body || AddedMember || String || The user id to be added || Yes
 |-
-| @Body || AddedMembers || List<String> || The list of user ids to be added || Yes
+| @Body || AddedMembers || List<nowiki><String></nowiki> || The list of user ids to be added || Yes
 |}
 
 The body parameters are optional but one of them must be present, AddedMember if you want to add one member or AddedMembers if you want to add more. 
