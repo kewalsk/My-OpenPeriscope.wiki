@@ -1,0 +1,53 @@
+= Delete channel =
+__NOTOC__
+
+<code>    DELETE https://channels.pscp.tv/v1/channels/{cid}</code>
+
+The deleteChannel service removes the channel.
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place	!! Name	!! Type	!! Description	!! Optional
+|-
+| @Header || Authorization || String || The authorization token got from [[authorizeToken]] || No
+|}
+
+
+== Response ==
+
+The HTTP response code on successful deletion is 200 OK and the body is empty object <code>{}</code>.
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 404 || Not Found|| <code></code> || The CID is not found, i.e you trying to delete channel already deleted
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, different than DELETE
+|-
+| 500 || Internal Server Error || <code></code> || The CID is wrong 
+|}
+
+
+== Example ==
+
+Sending request:
+
+<code>
+curl -v -X DELETE -H "Authorization: ***" https://channels.pscp.tv/v1/channels/5211389611402159131
+</code>
+
+Result:
+
+ <nowiki>{}</nowiki>
+
