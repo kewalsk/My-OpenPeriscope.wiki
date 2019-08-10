@@ -12,7 +12,7 @@ The getChannels service respond with the list of all public channels. For the li
 |-
 | @Header || Authorization || String  || The authorization token got from authorizeToken || No 
 |-
-| @Query || languages || List<String> || The list of languages (not tested) || Yes
+| @Query || languages || List<nowiki><String></nowiki> || The list of languages (not tested) || Yes
 |-
 | @Query || for_global || boolean || ? || Yes
 |}
@@ -39,7 +39,7 @@ The getChannels service respond with the list of all public channels. For the li
 |-
 | 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
 |-
-| 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
 |}
 
 == Example ==
