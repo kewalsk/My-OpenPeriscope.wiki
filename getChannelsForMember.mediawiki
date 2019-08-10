@@ -50,7 +50,7 @@ The getChannelsForMember service respond with the list of all channels the autho
 |-
 | 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
 |-
-| 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
 |}
 
 == Example ==
