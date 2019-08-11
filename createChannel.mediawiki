@@ -58,10 +58,10 @@ The creator user is automatically added as member, you have to call [[addMembers
 
 == Example ==
 
-Sending request:
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
 
 <code>
-curl -v -H "Authorization: ***" -H "Content-Type: application/json" -d '{"Name":"my test channel","Type":1}' https://channels.pscp.tv/v1/channels/
+curl -H "Authorization: $token" -H "Content-Type: application/json" -d '{"Name":"my test channel","Type":1}' https://channels.pscp.tv/v1/channels/
 </code>
 
 Result:
