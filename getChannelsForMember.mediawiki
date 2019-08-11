@@ -76,20 +76,20 @@ Result (shortened):
             "Slug": "",
             "ThumbnailURLs": [
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-128x128.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-128x128.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-128x128.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-128x128.png",
                     "width": 128,
                     "height": 128
                 },
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-200x200.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-200x200.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-200x200.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/**/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-200x200.png",
                     "width": 200,
                     "height": 200
                 },
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-400x400.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/14609630384646536219/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-400x400.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-400x400.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1565186606-PzUy_1hFVTSkAwCOsXP6DuR6ghI%3D-400x400.png",
                     "width": 400,
                     "height": 400
                 }
@@ -111,20 +111,20 @@ Result (shortened):
             "Slug": "",
             "ThumbnailURLs": [
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-128x128.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-128x128.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-128x128.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-128x128.png",
                     "width": 128,
                     "height": 128
                 },
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-200x200.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-200x200.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-200x200.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-200x200.png",
                     "width": 200,
                     "height": 200
                 },
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-400x400.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/18212183757502554139/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-400x400.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-400x400.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1565269376-MTZTCe7C64b2iLR6pTfFumAlgJ8%3D-400x400.png",
                     "width": 400,
                     "height": 400
                 }
@@ -147,20 +147,20 @@ Result (shortened):
             "Slug": "",
             "ThumbnailURLs": [
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-128x128.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-128x128.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-128x128.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-128x128.png",
                     "width": 128,
                     "height": 128
                 },
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-200x200.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-200x200.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-200x200.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-200x200.png",
                     "width": 200,
                     "height": 200
                 },
                 {
-                    "url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-400x400.png",
-                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/11120524133392983067/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-400x400.png",
+                    "url": "https://channel-thumbnails-live.pscp.tv/***/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-400x400.png",
+                    "ssl_url": "https://channel-thumbnails-live.pscp.tv/***/1560850772-BHYcMGp7GAN5TSM2UAnipJwUgV0%3D-400x400.png",
                     "width": 400,
                     "height": 400
                 }
