@@ -21,13 +21,22 @@ The getBroadcastsForChannel give information about the broadcasts shared to the 
 {| class="wikitable"
 ! Name	!! Type	!! Description	!! Optional
 |-
-| Broadcasts|| List<[[PsBid]]> || The broadcasts id class || No
+| Broadcasts|| List<[[PsBid]]> || The list of broadcasts id class || No
 |-
 | NLive || int || The number of live broadcasts || No
 |-
 | NReplay || int || The number of replay broadcasts || No
 |}
 
+=== PsBid Fields ===
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| BID || String || The broadcasts id || No
+|-
+| Featured || boolean || Featured broadcast (?) || No
+|}
 
 == Error responses ==
 
