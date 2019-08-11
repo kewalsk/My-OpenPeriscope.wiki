@@ -1,0 +1,14 @@
+= PsChannelWithMembership =
+
+The PsChannelWithMembership class contains two classes of the channel information and its membership.
+
+== Fields ==
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| Channel || [[PsChannel]] || Channel information object || No
+|-
+| Membership || [[PsChannelMember]] || Membership information object  || No
+|}
+
