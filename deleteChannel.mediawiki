@@ -44,7 +44,7 @@ The HTTP response code on successful deletion is 200 OK and the body is empty ob
 Sending request:
 
 <code>
-curl -v -X DELETE -H "Authorization: ***" https://channels.pscp.tv/v1/channels/5211389611402159131
+curl -X DELETE -H "Authorization: ***" https://channels.pscp.tv/v1/channels/5211389611402159131
 </code>
 
 Result:
