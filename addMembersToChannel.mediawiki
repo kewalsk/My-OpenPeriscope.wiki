@@ -54,10 +54,10 @@ The response body gives back the information if the user(s) were added or invite
 
 == Example ==
 
-Sending request:
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
 
 <code>
-curl -v -H "Authorization: ***" -H "Content-Type: application/json" -d '{"AddedMember":"***"}' https://channels.pscp.tv/v1/channels/10909191680123292699/members
+curl -H "Authorization: $token" -H "Content-Type: application/json" -d '{"AddedMember":"***"}' https://channels.pscp.tv/v1/channels/10909191680123292699/members
 </code>
 
 Result:
