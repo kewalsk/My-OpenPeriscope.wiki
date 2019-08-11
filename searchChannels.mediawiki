@@ -1,0 +1,74 @@
+= Search channels =
+__NOTOC__
+
+<code>    GET https://channels.pscp.tv/v1/channels?name=name_query&languages=lang_list_query</code>
+
+The searchChannels service should respond with the list of channels found by the query, but actually returns one channel with the name <code>#name_query</code>. It is not able to find even the channel returned by [[getChannels|list of public channels]], so it is probably as much useless as that one.
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place !! Name !! Type !! Description !! Optional
+|-
+| @Header || Authorization || String  || The authorization token got from authorizeToken || No 
+|-
+| @Query || name || String || The name query || Yes
+|-
+| @Query || languages || List<nowiki><String></nowiki> || The list of languages || Yes
+|}
+
+
+== Response ==
+
+{|class="wikitable"
+! Name  !! Type !! Description !! Optional
+|-
+| Channels || List<[[PsChannel]]> || List of channel information objects || No (but the list can be empty: []
+|}
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
+|}
+
+== Example ==
+
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
+
+<code>
+curl -H "Authorization: $token" "https://channels.pscp.tv/v1/channels?name=Travel&languages=en"
+</code>
+
+Result:
+
+ <nowiki>{
+    "Channels": [
+        {
+            "CID": "15589369555740574731",
+            "Name": "#Travel",
+            "Description": "#travel #explore #teleport #sunset & more",
+            "UniversalLocales": null,
+            "NLive": 103,
+            "Featured": false,
+            "PublicTag": "#travel",
+            "Slug": "travel",
+            "ThumbnailURLs": null,
+            "CreatedAt": "0001-01-01T00:00:00Z",
+            "LastActivity": "2019-08-11T15:56:45.03691591Z",
+            "Type": 0,
+            "OwnerId": "",
+            "NMember": 0
+        }
+    ]
+ }</nowiki>
