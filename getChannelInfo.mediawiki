@@ -46,10 +46,10 @@ This identifier can be obtained from the [[getChannels|list of channels]].
 
 == Example ==
 
-Sending request:
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
 
 <code>
-curl -H "Authorization: ***" https://channels.pscp.tv/v1/channels/5584785743201822763
+curl -H "Authorization: $token" https://channels.pscp.tv/v1/channels/5584785743201822763
 </code>
 
 Result:
