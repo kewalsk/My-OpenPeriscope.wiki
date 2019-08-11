@@ -1,0 +1,103 @@
+= Update channel =
+__NOTOC__
+
+<code>    PATCH https://channels.pscp.tv/v1/channels/{cid}</code>
+
+The patchChannel service changes channel information such as name and the restriction. The channel must be accessible to the authorized user (user is one of members) and the new members must be following and be followed by the authorized user. CID is unique identification number of the channel and can be obtained from the [[getChannels|list of channels]].
+
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place	!! Name	!! Type	!! Description	!! Optional
+|-
+| @Header || Authorization || String || The authorization token got from [[authorizeToken]] || No
+|-
+| @Path || CID || String || The unique identification number of the channel || No
+|-
+| @Body || member_restricted || boolean || Make channel restricted (closed) or not || Yes
+|-
+| @Body || name || String || The new name of the channel || Yes
+|}
+
+
+== Response ==
+
+The HTTP response code on successful update is 200 OK and the body, according to the sources, should be the empty object <code>{}</code> but in fact the server respond with the:
+
+{| class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| Channel || [[PsChannel]] || The channel class || No
+|-
+|}
+
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 400 || Bad Request || <code></code> || The response http error 400 without body means usually access problem, i.e the channel is restricted and not owned by authorized user
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, different than POST 
+|}
+
+
+== Example ==
+
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
+
+<code>
+curl -X PATCH -H "Authorization: $token" -d '{"name":"my new renamed channel"}' https://channels.pscp.tv/v1/channels/1752882535103340571
+</code>
+
+Result:
+
+ <nowiki>{
+    "Channel": {
+        "CID": "1752882535103340571",
+        "Name": "my new renamed channel",
+        "Description": "",
+        "UniversalLocales": null,
+        "NLive": 0,
+        "Featured": false,
+        "PublicTag": "",
+        "Slug": "",
+        "ThumbnailURLs": [
+            {
+                "url": "https://channel-thumbnails-live.pscp.tv/1752882535103340571/1565515316-RHeVGFTjRefByagy-CvoCM55ugE%3D-128x128.png",
+                "ssl_url": "https://channel-thumbnails-live.pscp.tv/1752882535103340571/1565515316-RHeVGFTjRefByagy-CvoCM55ugE%3D-128x128.png",
+                "width": 128,
+                "height": 128
+            },
+            {
+                "url": "https://channel-thumbnails-live.pscp.tv/1752882535103340571/1565515316-RHeVGFTjRefByagy-CvoCM55ugE%3D-200x200.png",
+                "ssl_url": "https://channel-thumbnails-live.pscp.tv/1752882535103340571/1565515316-RHeVGFTjRefByagy-CvoCM55ugE%3D-200x200.png",
+                "width": 200,
+                "height": 200
+            },
+            {
+                "url": "https://channel-thumbnails-live.pscp.tv/1752882535103340571/1565515316-RHeVGFTjRefByagy-CvoCM55ugE%3D-400x400.png",
+                "ssl_url": "https://channel-thumbnails-live.pscp.tv/1752882535103340571/1565515316-RHeVGFTjRefByagy-CvoCM55ugE%3D-400x400.png",
+                "width": 400,
+                "height": 400
+            }
+        ],
+        "CreatedAt": "2019-08-11T09:14:43.248684251Z",
+        "LastActivity": "2019-08-11T09:17:41.940534178Z",
+        "Type": 1,
+        "OwnerId": "1r***",
+        "NMember": 1,
+        "FrozenAt": "0001-01-01T00:00:00Z"
+    }
+ }</nowiki>
+
