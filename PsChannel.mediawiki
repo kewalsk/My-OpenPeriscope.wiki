@@ -34,6 +34,8 @@ The PsChannel class describes one channel
 | CreatedAt || datetime || Date and time when the channel was created || No
 |-
 | LastActivity || datetime || Date and time of last activity in channel || No
+|-
+| FrozenAt || datetime || Date and time of channel freeze (?)  || Yes
 |}
 
 
