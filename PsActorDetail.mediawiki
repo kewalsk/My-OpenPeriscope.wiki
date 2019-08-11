@@ -1,0 +1,4 @@
+== PsActorDetail ==
+
+The PsActorDetail class has currently no meaningful values.
+
