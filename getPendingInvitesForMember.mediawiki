@@ -1,0 +1,126 @@
+= List of pending invites for user =
+__NOTOC__
+
+<code>    GET https://channels.pscp.tv/v1/users/{uid}/pending-invites</code>
+
+The getPendingInvitesForMember service respond with the list of channels waiting to accept or reject invitation. For users with very long list of channels the results are given in batches. The first call returns no more than batchSize channels, the tags HasMore set to true and the Cursor value. To get the next batch simply supply the value of Cursor in next call as the query. The batch size is optional but usually cannot be bigger than default value - you can only create smaller batches than default.
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place !! Name !! Type !! Description !! Optional
+|-
+| @Header || Authorization || String  || The authorization token got from authorizeToken || No 
+|-
+| @Path || uid || String || The user id || No
+|-
+| @Query || batchSize || int || The size of one response || Yes
+|-
+| @Query || cursor || String || The cursor id from previous batch  || Yes
+|}
+
+
+== Response ==
+
+{|class="wikitable"
+! Name  !! Type !! Description !! Optional
+|-
+| ChannelsWithMembership || List<[[PsChannelWithMembership]]> || List of channel information objects || No 
+|-
+| Cursor || String || The cursor value if next batch is available || Yes
+|-
+| HasMore || boolean || Indicate if next batch is available || Yes
+|}
+
+=== The PsChannelWithMembership fields ===
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| Channel || [[PsChannel]] || Channel information object || No
+|-
+| Membership || [[PsChannelMember]] || Membership information object  || No
+|}
+
+=== The PsChannel fields ===
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| CID || String || The channel id, the unique string identifying the channel || No
+|-
+| RestrictMembersManagement || boolean || True if the owner make channel restricted (closed group) || No
+|-
+| Description || String || Should be description (to be checked - probably there is no value) || Yes
+|-
+| Featured || boolean || Featured channel (?) || No
+|-
+| NMember || long || The number of members, but the counter is limited to 1000 even if the channel has more members || No
+|-
+| Name || String || The name of the channel (don't have to be uniqe) || No
+|-
+| NLive || long || The number of live streams (private broadcasts to the channel and shared public broadcasts) || No
+|-
+| OwnerId || String || The user id of channel creator || No
+|-
+| PublicTag || String || ? || Yes
+|-
+| Slug || String || ? || Yes
+|-
+| ThumbnailURLs || List<[[PsChannelThumbnail]]> || The list of urls with thumbnail pictures || Yes
+|-
+| Type || int || ? (to be checked) || Yes
+|-
+| CreatedAt || datetime || Date and time when the channel was created || No
+|-
+| LastActivity || datetime || Date and time of last activity in channel || No
+|}
+
+=== The PsChannelMember fields ===
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| CID || String || The channel id, the unique string identifying the channel || No
+|-
+| Muted || boolean || The channel is muted || Yes
+|-
+| Inviter || String || The user id of the person who invited to the channel || Yes
+|-
+| PendingInviteAt || datetime || The date and time when the invitation was done || Yes
+|-
+| UserId || String || The user id of the member (actually your user id) || No
+|-
+| JoinedAt || datetime || The date and time when joined channel  || Yes
+|}
+
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
+|}
+
+== Example ==
+
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
+
+<code>
+curl -H "Authorization: $token" https://channels.pscp.tv/v1/users/1r***/pending-invites
+</code>
+
+Result when the user has no pending invites:
+
+ <nowiki>{"ChannelsWithMembership":null,"Cursor":"","HasMore":false}</nowiki>
+
+Result with pending invites will be added later.
