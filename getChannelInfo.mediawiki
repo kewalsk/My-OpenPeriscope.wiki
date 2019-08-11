@@ -40,7 +40,7 @@ This identifier can be obtained from the [[getChannels|list of channels]].
 |-
 | 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
 |-
-| 405 || Method Not Allowed || (empty) || Wrong HTTP method was used, i.e. POST instead of GET
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
 |}
 
 
