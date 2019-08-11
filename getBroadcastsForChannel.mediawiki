@@ -57,9 +57,9 @@ The getBroadcastsForChannel give information about the broadcasts shared to the 
 
 == Example ==
 
-Sending request:
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
 
-<code>curl -v -H "Authorization: ***" https://channels.pscp.tv/v1/channels/***/broadcasts</code>
+<code>curl -H "Authorization: $token" https://channels.pscp.tv/v1/channels/***/broadcasts</code>
 
 Result:
 
