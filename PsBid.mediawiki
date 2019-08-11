@@ -1,0 +1,17 @@
+= PsBid =
+
+The PsBid class describes one broadcast to the channel
+
+== Fields ==
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| BID || String || The broadcasts id || No
+|-
+| Featured || boolean || Featured broadcast (?) || No
+|}
+
+== Examples ==
+
+ <nowiki>{"BID":"1MYxNdMeDnpGw","Featured":false}</nowiki>
