@@ -1,0 +1,105 @@
+= List of channel members =
+__NOTOC__
+
+<code>    GET https://channels.pscp.tv/v1/channels/{cid}/members</code>
+
+The getChannelMembers give information about the members of channel.
+For long list of channel members the results are given in batches. The first call returns no more than batchSize objects, the tag HasMore is set to true and the Cursor has the value. To get the next batch simply supply the value of Cursor in next call as the query. The batch size is optional but usually cannot be bigger than default value - you can only create smaller batches than default.
+
+== Request parameters ==
+
+{| class="wikitable"
+! Place	!! Name	!! Type	!! Description	!! Optional
+|-
+| @Header || Authorization || String || The authorization token got from [[authorizeToken]] || No
+|-
+| @Path || CID || String || The unique identification number of the channel || No
+|-
+| @Query || batchSize || int || The size of one response || Yes
+|-
+| @Query || cursor || String || The cursor id from previous batch  || Yes
+|}
+
+== Response ==
+
+{|class="wikitable"
+! Name  !! Type !! Description !! Optional
+|-
+| Members|| List<[[PsChannelMember]]> || List of PsChannelMember objects || No
+|-
+| Cursor || String || The cursor value if next batch if available || Yes
+|-
+| HasMore || boolean || Indicate if next batch is available || Yes
+|}
+
+
+=== PsChannelMember Fields ===
+
+{|class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| UserId || String || The member user id || No
+|-
+| Inviter || String || The user id of inviter || Yes
+|-
+| CID|| String || Should be the channel id but is present only for user the authorized user || No
+|-
+| Muted || boolean || The channel is muted  || Yes
+|-
+| PendingInviteAt || datetime || The date and time of invitation || Yes
+|-
+| JoinedAt || datetime || The date and time of join, but only for the authorized user || Yes
+|}
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
+|}
+
+
+== Example ==
+
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
+
+<code>curl -H "Authorization: $token" https://channels.pscp.tv/v1/channels/13966772851240869915/members</code>
+
+Result (shortened):
+
+ <nowiki>{
+    "Members": [
+        {
+            "CID": "",
+            "UserId": "1AmQzdqvyowje"
+        },
+        {
+            "CID": "",
+            "UserId": "1AmjzdqdDwYQe"
+        },
+ ...
+        {
+            "CID": "",
+            "UserId": "1WLERbyeyGwEb",
+            "PendingInviteAt": "2019-08-11T03:52:42.938407313Z"
+        },
+ ...
+        {
+            "CID": "13966772851240869915",
+            "UserId": "***",
+            "JoinedAt": "2019-08-11T03:07:04.199622861Z"
+        }
+    ],
+    "Cursor": "bnVsbA==",
+    "HasMore": false
+ }</nowiki>
+
