@@ -1,0 +1,83 @@
+= List of broadcasts to channel =
+__NOTOC__
+
+<code>    GET https://channels.pscp.tv/v1/channels/{cid}/broadcasts</code>
+
+The getBroadcastsForChannel give information about the broadcasts shared to the channel by one of the members and the private broadcasts to the channel. 
+
+== Request parameters ==
+
+{| class="wikitable"
+! Place	!! Name	!! Type	!! Description	!! Optional
+|-
+|@Header || Authorization || String || The authorization token got from [[authorizeToken]] || No
+|-
+|@Path || CID || String || The unique identification number of the channel || No
+|-
+|}
+
+== Response ==
+
+{| class="wikitable"
+! Name	!! Type	!! Description	!! Optional
+|-
+| Broadcasts|| List<[[PsBid]]> || The broadcasts id class || No
+|-
+| NLive || int || The number of live broadcasts || No
+|-
+| NReplay || int || The number of replay broadcasts || No
+|}
+
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
+|}
+
+
+== Example ==
+
+Sending request:
+
+<code>curl -v -H "Authorization: ***" https://channels.pscp.tv/v1/channels/***/broadcasts</code>
+
+Result:
+
+ <nowiki>{
+    "Broadcasts": [
+        {
+            "BID": "1MYxNdMeDnpGw",
+            "Featured": false
+        },
+        {
+            "BID": "1djGXprzvyyGZ",
+            "Featured": false
+        },
+        {
+            "BID": "1BdGYAEmDaLGX",
+            "Featured": false
+        },
+        {
+            "BID": "1BdxYAEmpBMxX",
+            "Featured": false
+        },
+        {
+            "BID": "1jMJgvBWVRkGL",
+            "Featured": false
+        }
+    ],
+    "NLive": 1,
+    "NReplay": 0
+ }</nowiki>
+
