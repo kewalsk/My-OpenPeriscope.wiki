@@ -1,7 +1,7 @@
 = List of user channels =
 __NOTOC__
 
-<code>    GET https://channels.pscp.tv/v1/sers/{uid}/channels</code>
+<code>    GET https://channels.pscp.tv/v1/users/{uid}/channels</code>
 
 The getChannelsForMember service respond with the list of all channels the authorized user belongs to (based on the authorization token). For users with very long list of channels the results are given in batches. The first call returns no more than batchSize channels, the tags HasMore set to true and the Cursor value. To get the next batch simply supply the value of Cursor in next call as the query. The batch size is optional but usually cannot be bigger than default value - you can only create smaller batches than default.
 
