@@ -80,29 +80,29 @@ The token expires after some time, so every call the results have to be checked 
 === [[getBroadcastsForChannel | List of broadcasts to channel]] ===
 <code>GET https://channels.pscp.tv/v1/channels/{id}/broadcasts</code>
 
-=== [[getChannelActions || List of channel history]] ===
+=== [[getChannelActions | List of channel history]] ===
 <code>GET https://channels.pscp.tv/v1/channels/{cid}/actions</code>
 
-=== [[getChannelCountForMember || Get number of channels for user]] ===
+=== [[getChannelCountForMember | Get number of channels for user]] ===
 <code>GET https://channels.pscp.tv/v1/users/{uid}/channels/count</code>
 
-=== [[getChannelMembers || List of channel members]] ===
+=== [[getChannelMembers | List of channel members]] ===
 <code>GET https://channels.pscp.tv/v1/channels/{cid}/members</code>
 
-=== [[getModerationChannels || List of moderation channels]] ===
+=== [[getModerationChannels | List of moderation channels]] ===
 <code>GET https://channels.pscp.tv/v1/users/{uid}/moderation-channels</code>
 
-=== [[getOrCreateModerationChannel || Get or create moderation channel]] ===
+=== [[getOrCreateModerationChannel | Get or create moderation channel]] ===
 <code>GET https://channels.pscp.tv/v1/get-or-create-moderation-channel/{id}</code>
 
-=== [[getPendingInvitesForMember || List of pending invites for user]] ===
+=== [[getPendingInvitesForMember | List of pending invites for user]] ===
 <code>GET https://channels.pscp.tv/v1/users/{uid}/pending-invites</code>
 
-=== [[patchChannel || Update channel]] ===
+=== [[patchChannel | Update channel]] ===
 <code>PATCH https://channels.pscp.tv/v1/channels/{cid}</code>
 
-=== [[patchChannelMember || Update member of channel]] ===
+=== [[patchChannelMember | Update member of channel]] ===
 <code>PATCH https://channels.pscp.tv/v1/channels/{cid}/members/{uid}</code>
 
-=== [[searchChannels || Search channels]] ===
+=== [[searchChannels | Search channels]] ===
 <code>GET https://channels.pscp.tv/v1/channels?name=name_query&languages=lang_list_query</code>
