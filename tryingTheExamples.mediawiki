@@ -1,0 +1,25 @@
+= How to try the examples =
+
+The examples in this documentation are prepared to be send from any Linux box by curl utility, but you can easily convert them to Windows command line.
+
+For most of calls the authorization token is needed so the first thing is to [[authorizeToken | get one]]:
+
+<code>curl -H "Content-Type: application/json" -d '{"service": "channels", "cookie": "place_your_sid_here"}' https://api.periscope.tv/api/v2/authorizeToken</code>
+
+<code>{"authorization_token":"***"}</code>
+
+and store the result in env variable $token (use for example %TOKEN% in Windows):
+
+<code>token="paste_your_token_here"; export token</code>
+
+Then the REST service calls can be sent by:
+
+<code>curl -H "Authorization: $token" https://channels.pscp.tv/v1/...</code>
+
+There is no need to get new token for each call because the one can be used until expired. After about hour the token is no longer valid, so you have to repeat the process.
+
+To get more of useful information especially for debug purposes put -v in command line:
+
+<code>curl -v -H "Authorization: $token" https://channels.pscp.tv/v1/...</code>
+
+Then the result will show not only response body but also what was actually sent and received in headers and the HTTP response code and message.
