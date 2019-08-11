@@ -1,0 +1,58 @@
+= Update member of channel =
+__NOTOC__
+
+<code>    PATCH https://channels.pscp.tv/v1/channels/{cid}/members/{uid}</code>
+
+The patchChannelMember service changes channel member information such as accept invite and mute (not sure what does it exactly mean). The channel must be accessible to the authorized user (user is one of members) and the new members must be following and be followed by the authorized user. CID is unique identification number of the channel and can be obtained from the [[getChannels|list of channels]].
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place	!! Name	!! Type	!! Description	!! Optional
+|-
+| @Header || Authorization || String || The authorization token got from [[authorizeToken]] || No
+|-
+| @Path || CID || String || The unique identification number of the channel || No
+|-
+| @Path || uid || String || The user id  || No
+|-
+| @Body || AcceptInvite || boolean || Accept invite (?) from member || Yes
+|-
+| @Body || Mute || String || Mute member || Yes
+|}
+
+The AcceptInvite could be used when the channel is not joined but invited. The patchChannelMember request with AcceptInvite set to true to join or false to reject should be sent (needs further testing).
+
+== Response ==
+
+The HTTP response code on successful update is 200 OK and the body, according to the sources, should be the empty object <code>{}</code>.
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 400 || Bad Request || <code></code> || The response http error 400 without body means usually access problem, i.e the channel is restricted and not owned by authorized user
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, different than POST 
+|}
+
+
+== Example ==
+
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
+
+<code>
+curl -X PATCH -H "Authorization: $token" -d '{"AcceptInvite":true,"Mute":true}' https://channels.pscp.tv/v1/channels/1752882535103340571/members/1e***
+</code>
+
+Result is expected to be <code>{}</code> but in fact I didn't successfully get the example working and getting always the HTTP error 400 Bad Request. The reason could be the service works only on pending channels (to be tested further).
+
