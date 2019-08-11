@@ -1,0 +1,60 @@
+= List of user moderation channels =
+__NOTOC__
+
+<code>    GET https://channels.pscp.tv/v1/users/{uid}/moderation-channels</code>
+
+The getModerationChannels service respond with the list of moderation channels (whatever it is).
+
+== Request parameters ==
+
+{|class="wikitable"
+! Place !! Name !! Type !! Description !! Optional
+|-
+| @Header || Authorization || String  || The authorization token got from authorizeToken || No 
+|-
+| @Path || uid || String || The user id || No
+|}
+
+
+== Response ==
+
+{|class="wikitable"
+! Name  !! Type !! Description !! Optional
+|-
+| Channels || List<[[PsChannel]]> || List of channel information objects || No (but the list can be empty: []
+|-
+| Cursor || String || The cursor value if next batch is available || Yes
+|-
+| HasMore || boolean || Indicate if next batch is available || Yes
+|-
+| Memberships || List<[[PsChannelMember]]> || List of membership information || No (but the list can be empty: []
+|}
+
+
+== Error responses ==
+
+{|class="wikitable"
+! HTTP Result !! HTTP Message !! Body message !! Description
+|-
+| 400 || Bad Request || <code>{"success":false,"msg":"Bad Request"}</code> || The request has some improper arguments, for example token is wrong 
+|-
+| 401 || Unauthorized || <code>Token did not validate:token is expired</code> || The authorization token is expired - get the new one
+|-
+| 401 || Unauthorized || <code>Requires authorization header</code> || There is no Authorization header in request
+|-
+| 401 || Unauthorized || <code>Token did not validate:token contains an invalid number of segments</code> || The authorization token is wrong
+|-
+| 405 || Method Not Allowed || <code></code> || Wrong HTTP method was used, i.e. POST instead of GET
+|}
+
+== Example ==
+
+Sending request ([[tryingTheExamples|set $token to the proper value first]]):
+
+<code>
+curl -H "Authorization: $token" https://channels.pscp.tv/v1/users/1r***/moderation-channels
+</code>
+
+Result:
+
+ <nowiki>{"Channels":[],"Memberships":[],"Cursor":"bnVsbA==","HasMore":false}</nowiki>
