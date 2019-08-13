@@ -1,6 +1,6 @@
 = How to try the examples =
 
-The examples in this documentation are prepared to be send from any Linux box by curl utility, but you can easily convert them to Windows command line.
+The examples in this documentation are prepared to be sent from any Linux box by curl utility, but you can easily convert them to Windows command line.
 
 For most of calls the authorization token is needed so the first thing is to [[authorizeToken | get one]]:
 
