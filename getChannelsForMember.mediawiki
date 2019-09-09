@@ -14,7 +14,7 @@ The getChannelsForMember service respond with the list of all channels the autho
 |-
 | @Path || uid || String || The user id || No
 |-
-| @Query || batchSize || int || The size of one response, default is ~4000 || Yes
+| @Query || batchSize || int || The size of one response, default is ~1800 (it was ~4000 but apparently has been changed) || Yes
 |-
 | @Query || cursor || String || The cursor id from previous batch  || Yes
 |-
